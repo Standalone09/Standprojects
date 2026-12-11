@@ -1,0 +1,39 @@
+name: portfolio-ci
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  node-apps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check Node applications
+        run: |
+          for f in 01-project-ops-assistant/app.js 03-knowledge-base-search/app.js 04-sprint-planner/app.js 05-live-team-room/app.js 08-event-delivery-platform/app.js 09-secure-workspace/app.js 10-api-observability/app.js; do node --check "$f"; done
+      - name: Install MCP SDK and check server
+        working-directory: 02-mcp-operations-server
+        run: npm install && node --check src/index.js
+      - name: Run HTTP end-to-end smoke tests
+        run: node scripts/smoke-test.js
+  python-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile 07-invoice-intelligence/app.py
+  dotnet-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build 06-dotnet-work-items-api/WorkItems.Api.csproj --configuration Release
