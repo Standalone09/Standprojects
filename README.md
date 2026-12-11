@@ -31,7 +31,7 @@ node app.js
 # open http://localhost:3001
 ```
 
-## What to inspect first
+## Verification\n\nA GitHub Actions workflow runs Node syntax checks, installs and checks the MCP SDK server, exercises the HTTP applications through an end-to-end smoke-test script, compiles the Python app, and builds the .NET API. Run the HTTP checks locally with `node scripts/smoke-test.js` (Node.js 20+ and Python 3.11+). The workflow has been added; check the Actions tab for its latest run status.\n\n## What to inspect first
 
 1. **Project Ops Assistant** — practical product workflow, API design, persistence and a grounded assistant experience.
 2. **MCP Operations Server** — protocol-based tool discovery and validated execution.
