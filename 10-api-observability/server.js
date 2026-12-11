@@ -1,4 +1,0 @@
-const express=require("express"),{randomUUID}=require("node:crypto");
-const app=express();
-app.use((req,res,next)=>{const requestId=req.header("x-request-id")||randomUUID(),start=process.hrtime.bigint();res.setHeader("x-request-id",requestId);res.on("finish",()=>{const durationMs=Number(process.hrtime.bigint()-start)/1e6;console.log(JSON.stringify({requestId,method:req.method,path:req.path,status:res.statusCode,durationMs:+durationMs.toFixed(2)}));});next();});
-app.get("/health",(_,res)=>res.json({status:"ok"}));app.get("/api/example",(_,res)=>res.json({message:"Instrumented response"}));app.listen(3000,()=>console.log("Observability demo on :3000"));

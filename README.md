@@ -1,29 +1,55 @@
-# Standprojects — Engineering Portfolio
+# Standprojects — 10 runnable engineering projects
 
-Ten focused starter projects demonstrating full-stack development, AI application patterns, MCP tool execution, APIs, real-time communication, security fundamentals and observability.
+A public portfolio of original, independently runnable applications covering full-stack workflows, AI-adjacent retrieval, MCP tool execution, .NET APIs, event delivery, authentication and observability.
 
-> These are portfolio starter implementations created for demonstration and learning. They are not claims of production deployment or prior client work. Each project includes its own source and setup notes; extend and test before production use.
+These are portfolio builds, not claims of client deployments. Each folder contains its own application and run guide. The projects favor clear, inspectable implementations over empty scaffolds or inflated production-readiness claims.
 
 ## Projects
 
-| # | Project | Focus | Stack |
-|---|---|---|---|
-| 1 | [Project Knowledge Assistant](./01-project-knowledge-assistant/) | Project Q&A, ownership, schedules and resources | TypeScript, Express |
-| 2 | [MCP Operations Tool Server](./02-mcp-tool-server/) | MCP tool discovery and validated execution | TypeScript, MCP SDK |
-| 3 | [RAG Retrieval Engine](./03-rag-retrieval-engine/) | Retrieval with source references | Python, FastAPI |
-| 4 | [Tool-Using Agent](./04-tool-using-agent/) | Allow-listed tool execution | Python |
-| 5 | [Realtime Collaboration Hub](./05-realtime-collaboration/) | WebSocket rooms and broadcasts | Node.js |
-| 6 | [.NET Work Items API](./06-dotnet-work-items-api/) | REST API and validation | C#, ASP.NET Core |
-| 7 | [Document Intelligence Extractor](./07-document-intelligence/) | Structured invoice field extraction | Python |
-| 8 | [Event-Driven Notification Pipeline](./08-event-notifications/) | Event handlers, retries and dead letters | TypeScript |
-| 9 | [SaaS Authentication & Audit Starter](./09-saas-auth-audit/) | Password hashing, JWT and audit concepts | Python, FastAPI |
-| 10 | [API Observability Starter](./10-api-observability/) | Correlation IDs and structured latency logs | Node.js, Express |
+| # | Project | What works | Stack | Run |
+|---|---|---|---|---|
+| 01 | [Project Ops Assistant](./01-project-ops-assistant/) | Project/task dashboard, persistent task updates, deterministic workspace Q&A | Node.js, HTTP, browser JS | `node app.js` · :3001 |
+| 02 | [MCP Operations Server](./02-mcp-operations-server/) | MCP stdio server with list/create/update/get task tools and validation | Node.js, MCP SDK, Zod | `npm install && npm start` |
+| 03 | [Knowledge Base Search](./03-knowledge-base-search/) | Document ingestion, ranked retrieval, source IDs, persistent library | Node.js, browser JS | `node app.js` · :3003 |
+| 04 | [Sprint Planner](./04-sprint-planner/) | Backlog CRUD, ownership, estimates, status workflow and sprint totals | Node.js, browser JS | `node app.js` · :3004 |
+| 05 | [Live Team Room](./05-live-team-room/) | Multi-browser live updates via SSE, shared messages and tasks | Node.js, SSE | `node app.js` · :3005 |
+| 06 | [.NET Work Items API](./06-dotnet-work-items-api/) | Validated CRUD, filtering, status transitions and file persistence | ASP.NET Core 8, C# | `dotnet run` |
+| 07 | [Invoice Intelligence](./07-invoice-intelligence/) | Invoice text extraction, confidence signals, review queue and persistence | Python 3.11, stdlib | `python3 app.py` · :3007 |
+| 08 | [Event Delivery Platform](./08-event-delivery-platform/) | Durable local queue, retry policy, dead-letter queue and replay | Node.js, browser JS | `node app.js` · :3008 |
+| 09 | [Secure Workspace](./09-secure-workspace/) | scrypt password hashing, signed bearer tokens, RBAC and audit events | Node.js crypto, browser JS | `node app.js` · :3009 |
+| 10 | [API Observability Console](./10-api-observability/) | Correlation IDs, request logs, latency/error metrics and dashboard | Node.js, browser JS | `node app.js` · :3010 |
 
-## Recommended review order
+## Quick start
 
-Start with the Knowledge Assistant, MCP server, RAG engine and Tool-Using Agent to see the AI/backend direction; then review the .NET API, real-time hub and event pipeline for broader full-stack/backend skills.
+Each app is isolated. Open its folder and follow its README. Most apps use only Node.js built-ins and require Node 20+; the MCP server installs the official SDK, the .NET API requires the .NET 8 SDK, and Invoice Intelligence uses Python 3.11+.
 
-## Important
-The projects intentionally use small demo datasets and/or in-memory stores. Production hardening—tests, persistence, authentication, authorization, monitoring, CI/CD and deployment—is documented as follow-up work in each project README.
+Example:
 
-Maintained by [Standalone09](https://github.com/Standalone09).
+```bash
+cd 01-project-ops-assistant
+node app.js
+# open http://localhost:3001
+```
+
+## What to inspect first
+
+1. **Project Ops Assistant** — practical product workflow, API design, persistence and a grounded assistant experience.
+2. **MCP Operations Server** — protocol-based tool discovery and validated execution.
+3. **Knowledge Base Search** — ingestion, retrieval scoring and source attribution.
+4. **Secure Workspace** — password hashing, token verification, role checks and audit trail.
+5. **.NET Work Items API** — minimal API design, validation and state management.
+
+## Engineering boundaries
+
+- Apps with JSON persistence are intended for local, single-instance demos. They are not substitutes for a transactional database under concurrent production load.
+- The knowledge assistant and knowledge-base search use deterministic local matching; they do not claim to be LLM agents or embedding-based vector search.
+- Invoice Intelligence extracts fields from supplied OCR text; it does not perform OCR or parse PDF binaries.
+- The Secure Workspace is a local security demonstration. Its default secret and self-service admin option must be changed/removed before deployment.
+- The event platform simulates queue semantics locally; it is not a Kafka/RabbitMQ replacement.
+- See each project README for its limitations and production evolution path.
+
+## Repository standards
+
+No credentials or real customer data belong here. Use sample data only. Contributions should include reproducible run steps and a test or smoke-test procedure.
+
+Maintained at [github.com/Standalone09](https://github.com/Standalone09).

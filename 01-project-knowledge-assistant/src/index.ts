@@ -1,5 +1,0 @@
-import express from "express";
-const app=express(); app.use(express.json());
-const projects=[{id:"atlas",name:"Atlas Migration",owner:"Maya",status:"active",due:"2026-10-30",resources:["plan.pdf","risks.xlsx"]},{id:"beacon",name:"Beacon Portal",owner:"Arjun",status:"blocked",due:"2026-11-14",resources:["api.yaml"]}];
-app.post("/ask",(req,res)=>{const q=String(req.body?.query??"").trim().toLowerCase();if(q.length<2||q.length>300)return res.status(400).json({error:"query must be 2-300 characters"});const hits=projects.filter(p=>[p.name,p.owner,p.status,...p.resources].some(x=>x.toLowerCase().includes(q)));res.json({answer:hits.length?hits.map(p=>`${p.name}: ${p.status}, owner ${p.owner}, due ${p.due}; resources: ${p.resources.join(", ")}`).join("\n"):"No matching project record found.",sources:hits.map(p=>p.id)});});
-app.get("/health",(_,r)=>r.json({ok:true}));app.listen(3000);
